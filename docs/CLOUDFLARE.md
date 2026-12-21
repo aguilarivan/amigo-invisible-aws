@@ -5,7 +5,7 @@ Esta alternativa conserva exactamente la misma web y API. AWS sigue disponible p
 ## Requisitos
 
 - Cuenta de Cloudflare, plan Workers **Free**. No activar Workers Paid, recursos R2 ni otros servicios pagos para este proyecto.
-- Node.js 24+, `npm ci` en la raíz y `npm ci --prefix app` si también vas a ejecutar las pruebas de AWS.
+- Node.js 24+, `npm ci` en la raíz y `npm ci --prefix app` para ejecutar la suite completa de pruebas (incluye AWS).
 - Wrangler queda fijado por `package-lock.json`.
 
 ## Primero, probar local
@@ -29,7 +29,7 @@ npm run cf:build
 ## Conectar tu cuenta y publicar
 
 ```sh
-npx wrangler login
+npx wrangler login --device --scopes account:read user:read workers:write workers_scripts:write d1:write offline_access
 npx wrangler whoami
 ```
 
