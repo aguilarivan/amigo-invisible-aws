@@ -29,7 +29,7 @@ npm run cf:build
 ## Conectar tu cuenta y publicar
 
 ```sh
-npx wrangler login --device --scopes account:read user:read workers:write workers_scripts:write d1:write offline_access
+npx wrangler login --device --scopes account:read user:read workers:write workers_scripts:write d1:write
 npx wrangler whoami
 ```
 
