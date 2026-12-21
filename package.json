@@ -5,7 +5,7 @@
   "type": "module",
   "engines": { "node": ">=24" },
   "scripts": {
-    "test": "node --test test/*.test.mjs",
+    "test": "node --test --test-isolation=none test/*.test.mjs",
     "dev": "node scripts/dev.mjs",
     "build": "sam build",
     "validate": "sam validate --lint"
