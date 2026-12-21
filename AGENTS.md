@@ -1,0 +1,36 @@
+# Guía para el próximo agente
+
+## Leer primero
+
+Leer `docs/HANDOFF.md` y `docs/DEPLOY.md` antes de desplegar o modificar el diseño. El dueño de la cuenta AWS es Mauri, hermano de Iván. Este repo no tiene credenciales ni despliegues AWS hechos.
+
+## Reglas del producto (pedidos explícitos de Iván)
+
+1. El sorteo ya se hizo afuera. No volver a sortear ni pedir las parejas.
+2. No preguntar quién sos ni guardar el autor. Solo elegir a quien le regalás.
+3. Los textos deben ser simples y directos, para gente grande. Evitar metáforas/confusión.
+4. Mantener interfaz compacta, letras legibles y botones grandes; nombres en **5 filas de 2**.
+5. Mantener la intro cinematográfica separada de la interfaz: avanza al tocar, se puede saltear y al final descubre la web. Respetar `prefers-reduced-motion`.
+6. Para escribir: “Para que {nombre} intente adivinar quién sos”. Las pistas son sobre el autor, no sobre el destinatario.
+7. Mostrar SOLO el contador global X/10. Nunca colores, marcas, botones desactivados, nombres de autores o una lista de quienes completaron.
+8. **No servir pistas a los clientes hasta que estén las 10.** Debe comprobarlo la API, no solo el frontend.
+9. Una verdad y una mentira, mezcladas. **No revelar cuál es cuál, no botón de comprobar, no selección de verdadera/falsa al jugar.** No almacenar un marcador de respuesta correcta.
+10. Mantener la lista literal en `app/config.mjs`: Iván, Gia, Neri, Lucho, Mauri, Virgi, Cristian, Mili, Silivia, Pastel. “Silivia” refleja el último listado escrito; confirmar antes de corregirlo.
+
+## Ingeniería
+
+- Node.js 24, AWS Lambda, DynamoDB, API Gateway HTTP API y AWS SAM. No introducir un servidor persistente ni otra base de datos sin necesidad.
+- Fuente del frontend: `app/public/index.html` y `app/public/app.js`. Sin build.
+- Fuente única de nombres: `app/config.mjs`; el cliente los recibe por `/api/status`.
+- Código familiar compartido vía cabecera `x-room-code`, nunca en URLs o repo. `RoomCode` es `NoEcho`.
+- No imprimir/persistir cuerpos HTTP, códigos, IPs, identidades, horarios de carga ni pares autor/destinatario. No habilitar acceso detallado de API Gateway sin revisar privacidad.
+- Mantener la escritura transaccional de pista + contador y la condición de no sobrescritura. Duplicados deben recibir la misma respuesta de éxito genérica.
+- Cambiar la familia en una partida iniciada requiere un **GameId nuevo**. No tocar la tabla productiva para probar.
+- Ejecutar `npm ci --prefix app`, `npm test`, `sam validate --lint`, `sam build` antes de despliegue. Sin SAM disponible, informar qué no se verificó.
+- Hacer una partida de ensayo en un GameId/stack distinto antes de usar datos familiares.
+- El repo puede contener pruebas con datos ficticios, pero nunca credenciales, `samconfig.toml`, `.env`, pistas reales ni artefactos de despliegue.
+- No modificar la demo vieja de Sites suponiendo que está conectada a AWS: es independiente.
+
+## Alcance de privacidad
+
+Juego de confianza con una clave familiar. No hay autenticación individual ni control “una carga por persona”; implementarlo sin identidad no es posible. El contador puede permitir correlaciones de actividad y el administrador AWS controla la infraestructura. No prometer anonimato absoluto. No añadir registros personales para resolver estos límites sin discutirlo con Iván.
