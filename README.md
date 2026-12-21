@@ -95,5 +95,6 @@ Los recursos generan cargos de AWS según uso. La tabla tiene recuperación a un
 - [docs/HANDOFF.md](docs/HANDOFF.md): contexto, decisiones y mapa del código.
 - [docs/API.md](docs/API.md): contrato de endpoints y modelo de datos.
 - [docs/DEPLOY.md](docs/DEPLOY.md): despliegue, ensayo, costos y recuperación.
+- [docs/VERIFICATION.md](docs/VERIFICATION.md): verificaciones realizadas y pendientes concretos.
 
 Referencias oficiales usadas: [AWS SAM Function](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html), [runtimes Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html), [transacciones DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html).

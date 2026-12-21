@@ -1,0 +1,23 @@
+# Verificación de esta entrega
+
+## Completado
+
+- `npm ci --prefix app` / instalación del SDK oficial y package-lock incluido.
+- `npm test`: **15 pruebas aprobadas**. Se usa `--test-isolation=none` para obtener el resultado explícito de cada caso con Node.js 24 en este entorno.
+- API: código familiar requerido, validación de datos, estado global sin estados individuales, bloqueo HTTP antes de 10/10, desbloqueo final y ausencia de una respuesta correcta.
+- Duplicados: respuesta genérica igual, sin sobrescritura ni doble contador.
+- Comandos DynamoDB: transacción condicionada, lecturas consistentes, paginación, conflicto reintentado y commit reconocido después de respuesta perdida. Son pruebas con cliente simulado, no DynamoDB real.
+- HTTP local real: dos clientes usando la misma API comparten contador y solo leen las dos opciones al terminar. Almacenamiento de desarrollo en memoria.
+- Frontend: respuestas lentas no reemplazan un formulario abierto después; intro con foco inicial y fondo inerte; lectura sin selección ni comprobación de respuesta. Son pruebas de lógica con DOM simulado.
+- Plantilla YAML parseada; runtime Node.js 24, parámetro NoEcho y retención de tabla presentes.
+- Revisión de código independiente: sin defectos Critical/Important pendientes tras corregir la carrera de navegación y el foco de la intro.
+- Repo confirmado privado, rama `main`, sin archivos de credenciales/Sites ni datos reales.
+
+## Pendiente para el agente de Mauri
+
+- **No se ejecutaron `sam validate --lint` ni `sam build`**: SAM no estaba instalado; la instalación temporal de su herramienta se interrumpió durante la descarga de dependencias. No confundir el parseo YAML con una validación completa de CloudFormation/SAM.
+- No se desplegó ni se accedió a la cuenta AWS de Mauri.
+- Probar transacciones/concurrencia reales, permisos IAM y flujo completo en un GameId descartable de DynamoDB, según `DEPLOY.md`.
+- Revisión visual real en celulares, zoom y teclado/lector de pantalla. La cobertura automatizada de lógica no acredita el diseño en todos los dispositivos.
+
+El repositorio está preparado para que el siguiente agente ejecute esos pasos en el entorno AWS de destino. Las pruebas locales no son una promesa de despliegue ya verificado.
