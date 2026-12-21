@@ -1,8 +1,12 @@
-# Amigo invisible — AWS serverless
+# Amigo invisible — AWS y Cloudflare serverless
 
 Web familiar en español argentino, con introducción animada y una pantalla compacta. El sorteo **ya está hecho**: cada persona elige a quien le tocó y deja dos pistas sobre sí misma, una verdadera y una falsa, sin identificarse.
 
 **Para el agente de Mauri: empezar por [AGENTS.md](AGENTS.md) y [docs/HANDOFF.md](docs/HANDOFF.md).**
+
+## Opción gratuita para el laboratorio de Iván
+
+También incluye una alternativa **Cloudflare Workers + D1** en `cloudflare/`, con la misma web. Leer [docs/CLOUDFLARE.md](docs/CLOUDFLARE.md) para probar, conectar la cuenta Free y publicar sin comprar un dominio. La versión AWS de Mauri sigue disponible.
 
 ## Lo que hace
 

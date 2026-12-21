@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "amigo-invisible-lab",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-12-21",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "send_metrics": false,
+  "observability": { "enabled": false },
+  "assets": { "directory": "app/public", "binding": "ASSETS", "run_worker_first": true },
+  "vars": { "GAME_ID": "familia-2026" },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "amigo-invisible-lab",
+    "migrations_dir": "cloudflare/migrations"
+  }]
+}

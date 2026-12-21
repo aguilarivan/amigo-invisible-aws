@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync } from 'node:fs';
+import { D1Store } from '../cloudflare/store.mjs';
+import { NAMES } from '../app/config.mjs';
+import { createApi } from '../app/service.mjs';
+
+function database() {
+  const sql = new DatabaseSync(':memory:');
+  sql.exec(readFileSync(new URL('../cloudflare/migrations/0001_game.sql', import.meta.url), 'utf8'));
+  const db = {
+    withSession(mode) { assert.equal(mode, 'first-primary'); return this; },
+    prepare(text) {
+      return { bind(...values) {
+        return {
+          first: async () => sql.prepare(text).get(...values) ?? null,
+          all: async () => ({ results: sql.prepare(text).all(...values) }),
+          run: () => sql.prepare(text).run(...values),
+        };
+      } };
+    },
+    async batch(statements) {
+      sql.exec('BEGIN');
+      try { const results = statements.map(s => s.run()); sql.exec('COMMIT'); return results; }
+      catch (error) { sql.exec('ROLLBACK'); throw error; }
+    },
+  };
+  return { db, close: () => sql.close() };
+}
+
+test('D1 SQL real: contador, duplicados inmutables y partidas aisladas', async () => {
+  const { db, close } = database();
+  try {
+    const store = new D1Store(db, 'one', NAMES);
+    assert.equal((await store.status()).completed, 0);
+    await Promise.all(NAMES.map(name => store.submit(name, { options: ['A', 'B'] })));
+    await Promise.all(Array.from({ length: 10 }, () => store.submit('Iván', { options: ['X', 'Y'] })));
+    assert.equal((await store.status()).completed, 10);
+    assert.deepEqual((await store.all())['Iván'], { options: ['A', 'B'] });
+    assert.equal((await new D1Store(db, 'two', NAMES).status()).completed, 0);
+    await assert.rejects(new D1Store(db, 'one', ['Otra familia']).status(), /configuration mismatch/);
+  } finally { close(); }
+});
+
+test('D1 y API: 9/10 bloqueado, 10/10 solo opciones sin solución', async () => {
+  const { db, close } = database();
+  try {
+    const store = new D1Store(db, 'test', NAMES);
+    const api = createApi({ store, roomCode: 'clave-test' });
+    const getClues = () => api({ rawPath: '/api/clues', requestContext: { http: { method: 'GET' } }, headers: { 'x-room-code': 'clave-test' } });
+    for (const name of NAMES.slice(0, 9)) await store.submit(name, { options: ['A', 'B'] });
+    assert.equal((await getClues()).statusCode, 423);
+    await store.submit(NAMES[9], { options: ['A', 'B'] });
+    const result = await getClues();
+    assert.equal(result.statusCode, 200);
+    assert.deepEqual(Object.keys(JSON.parse(result.body).clues['Iván']), ['options']);
+  } finally { close(); }
+});

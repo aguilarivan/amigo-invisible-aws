@@ -17,6 +17,10 @@ Leer `docs/HANDOFF.md` y `docs/DEPLOY.md` antes de desplegar o modificar el dise
 9. Una verdad y una mentira, mezcladas. **No revelar cuál es cuál, no botón de comprobar, no selección de verdadera/falsa al jugar.** No almacenar un marcador de respuesta correcta.
 10. Mantener la lista literal en `app/config.mjs`: Iván, Gia, Neri, Lucho, Mauri, Virgi, Cristian, Mili, Silivia, Pastel. “Silivia” refleja el último listado escrito; confirmar antes de corregirlo.
 
+## Alternativa Cloudflare autorizada por Iván
+
+Iván pidió además su propio laboratorio gratuito. Se agregó Workers + D1 en `cloudflare/` y `wrangler.jsonc`; leer `docs/CLOUDFLARE.md`. Mantener AWS disponible para Mauri. Para Cloudflare, usar plan Free, compilar con `npm run cf:build`, ejecutar migraciones y probar en un GameId de ensayo. No comprar dominio ni activar planes pagos. La API compartida conserva todas las reglas de privacidad. En D1 el contador se deriva de COUNT sobre destinatarios únicos, sin contador mutable.
+
 ## Ingeniería
 
 - Node.js 24, AWS Lambda, DynamoDB, API Gateway HTTP API y AWS SAM. No introducir un servidor persistente ni otra base de datos sin necesidad.

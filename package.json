@@ -3,11 +3,21 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "test": "node --test --test-isolation=none test/*.test.mjs",
     "dev": "node scripts/dev.mjs",
     "build": "sam build",
-    "validate": "sam validate --lint"
+    "validate": "sam validate --lint",
+    "cf:dev": "wrangler dev",
+    "cf:build": "wrangler deploy --dry-run",
+    "cf:migrate:local": "wrangler d1 migrations apply DB --local",
+    "cf:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "cf:deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.2"
   }
 }

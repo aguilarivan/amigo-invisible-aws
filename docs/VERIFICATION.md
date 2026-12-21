@@ -11,7 +11,7 @@
 - Frontend: respuestas lentas no reemplazan un formulario abierto después; intro con foco inicial y fondo inerte; lectura sin selección ni comprobación de respuesta. Son pruebas de lógica con DOM simulado.
 - Plantilla YAML parseada; runtime Node.js 24, parámetro NoEcho y retención de tabla presentes.
 - Revisión de código independiente: sin defectos Critical/Important pendientes tras corregir la carrera de navegación y el foco de la intro.
-- Repo confirmado privado, rama `main`, sin archivos de credenciales/Sites ni datos reales.
+- Entrega AWS originalmente privada; Iván pidió hacer público el repositorio después. Sin archivos de credenciales/Sites ni datos reales.
 
 ## Pendiente para el agente de Mauri
 
@@ -21,3 +21,12 @@
 - Revisión visual real en celulares, zoom y teclado/lector de pantalla. La cobertura automatizada de lógica no acredita el diseño en todos los dispositivos.
 
 El repositorio está preparado para que el siguiente agente ejecute esos pasos en el entorno AWS de destino. Las pruebas locales no son una promesa de despliegue ya verificado.
+
+## Alternativa Cloudflare
+
+- Repo público por pedido posterior de Iván; no contiene secretos reales.
+- `npm test`: ahora 17 pruebas aprobadas, incluidas consultas SQLite reales del adaptador D1.
+- `npm run cf:build`: compilación Worker y assets correcta, en modo dry-run sin publicar.
+- Migración D1 local aplicada con Wrangler.
+- Ensayo real en el runtime local oficial: 0/10, bloqueo a 9/10, duplicados sin incremento, apertura a 10/10 y únicamente dos opciones sin solución.
+- La cuenta Cloudflare aún necesita autorización en esta computadora. No se creó ninguna base remota ni Worker remoto, no se activó un plan pago y no se compró un dominio.
