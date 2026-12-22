@@ -2,6 +2,12 @@
 
 Esta alternativa conserva exactamente la misma web y API. AWS sigue disponible para Mauri; Cloudflare permite publicar el proyecto en tu propia cuenta con una dirección `workers.dev`, sin comprar un dominio para empezar.
 
+## Proyecto ya publicado para Iván
+
+URL: https://amigo-invisible-lab.aguilarivanx.workers.dev
+
+Plan Free verificado en su Chrome. La configuración actual contiene el ID público de su base D1; el código familiar está guardado como secreto remoto y se entrega por separado. Para desplegar en **otra cuenta**, reemplazar `database_id` por el de una base propia antes de aplicar migraciones remotas. La partida real es `familia-2026`; los datos ficticios están en `ensayo-cloudflare`.
+
 ## Requisitos
 
 - Cuenta de Cloudflare, plan Workers **Free**. No activar Workers Paid, recursos R2 ni otros servicios pagos para este proyecto.

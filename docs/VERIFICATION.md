@@ -29,4 +29,9 @@ El repositorio está preparado para que el siguiente agente ejecute esos pasos e
 - `npm run cf:build`: compilación Worker y assets correcta, en modo dry-run sin publicar.
 - Migración D1 local aplicada con Wrangler.
 - Ensayo real en el runtime local oficial: 0/10, bloqueo a 9/10, duplicados sin incremento, apertura a 10/10 y únicamente dos opciones sin solución.
-- La cuenta Cloudflare aún necesita autorización en esta computadora. No se creó ninguna base remota ni Worker remoto, no se activó un plan pago y no se compró un dominio.
+- Cuenta Cloudflare conectada mediante autorización de Iván, con permisos acotados a Workers/D1 (sin facturación).
+- Plan **Free / USD 0** confirmado en su sesión Chrome, pantalla Workers plans → Current plan.
+- Worker y base D1 remotos creados; migración remota aplicada.
+- Ensayo remoto sobre GameId `ensayo-cloudflare`: bloqueo a 9/10, duplicados sin incremento y apertura a 10/10, sin soluciones ni autores.
+- Partida real `familia-2026` separada del ensayo. URL: https://amigo-invisible-lab.aguilarivanx.workers.dev
+- Código familiar guardado como secreto de Cloudflare, no en el repositorio. No se activó ningún plan pago ni se compró un dominio.
