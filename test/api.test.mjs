@@ -6,7 +6,12 @@ import { NAMES } from "../app/config.mjs";
 const roomCode = "solo-pruebas-2026";
 function setup() {
   const store = new MemoryStore(NAMES);
-  const api = createApi({ store, roomCode, chooseOrder: () => true });
+  const api = createApi({
+    store,
+    roomCode,
+    shuffleRead: () => false,
+    chooseOrder: () => true,
+  });
   const request = async (method, path, body, code = roomCode) => {
     const result = await api({
       rawPath: path,
@@ -128,4 +133,21 @@ test("no filtra datos al fallar el almacenamiento y no permite cachear la API", 
   assert.equal(result.statusCode, 503);
   assert(!result.body.includes("pista-secreta"));
   assert.equal(result.headers["cache-control"], "no-store");
+});
+test("el orden de lectura puede cambiar sin alterar las pistas almacenadas", async () => {
+  const store = new MemoryStore(NAMES);
+  for (const name of NAMES) await store.submit(name, { options: ["A", "B"] });
+  let reverse = false;
+  const api = createApi({ store, roomCode, shuffleRead: () => reverse });
+  const event = {
+    rawPath: "/api/clues",
+    requestContext: { http: { method: "GET" } },
+    headers: { "x-room-code": roomCode },
+  };
+  const first = JSON.parse((await api(event)).body).clues["Iván"].options;
+  reverse = true;
+  const second = JSON.parse((await api(event)).body).clues["Iván"].options;
+  assert.deepEqual(first, ["A", "B"]);
+  assert.deepEqual(second, ["B", "A"]);
+  assert.deepEqual((await store.all())["Iván"].options, ["A", "B"]);
 });

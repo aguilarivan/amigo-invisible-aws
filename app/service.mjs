@@ -12,7 +12,7 @@ const reply = (statusCode, body) => ({
   headers,
   body: JSON.stringify(body),
 });
-function isAuthorized(given, expected) {
+export function isAuthorized(given, expected) {
   if (!expected || typeof given !== "string") return false;
   const a = Buffer.from(given),
     b = Buffer.from(expected);
@@ -31,6 +31,7 @@ export function createApi({
   roomCode,
   names = NAMES,
   chooseOrder = () => randomInt(2) === 1,
+  shuffleRead = () => randomInt(2) === 1,
 }) {
   return async (event) => {
     const code = Object.entries(event.headers ?? {}).find(
@@ -103,7 +104,14 @@ export function createApi({
           clues: Object.fromEntries(
             names.map((name) => {
               const c = clues[name];
-              return [name, { options: c.options }];
+              return [
+                name,
+                {
+                  options: shuffleRead()
+                    ? [...c.options].reverse()
+                    : [...c.options],
+                },
+              ];
             }),
           ),
         });

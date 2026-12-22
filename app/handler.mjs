@@ -1,3 +1,5 @@
+import { createGroupsApi } from "./groups-service.mjs";
+import { DynamoGroups } from "./dynamo-groups.mjs";
 import { readFile } from "node:fs/promises";
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";
@@ -12,17 +14,23 @@ const store = new DynamoStore(
   process.env.GAME_ID,
   NAMES,
 );
+const groupsApi = createGroupsApi({
+  groups: new DynamoGroups(client, process.env.TABLE_NAME),
+  roomCode: process.env.ROOM_CODE,
+});
 const api = createApi({ store, roomCode: process.env.ROOM_CODE });
 const assets = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
   ["/app.js", ["app.js", "text/javascript; charset=utf-8"]],
 ]);
+assets.set("/styles.css", ["styles.css", "text/css; charset=utf-8"]);
 const cache = new Map();
 export async function handler(event) {
   const path = event.rawPath ?? event.path;
-  if (path?.startsWith("/api/")) return api(event);
+  if (path?.startsWith("/api/"))
+    return path.startsWith("/api/groups") ? groupsApi(event) : api(event);
   const method = event.requestContext?.http?.method ?? event.httpMethod;
-  const asset = assets.get(path);
+  const asset = assets.get(/^\/g\/[0-9a-f-]{36}$/i.test(path) ? "/" : path);
   if (!asset || !["GET", "HEAD"].includes(method))
     return { statusCode: 404, body: "Página no encontrada" };
   if (!cache.has(asset[0]))

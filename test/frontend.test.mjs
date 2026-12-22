@@ -31,7 +31,14 @@ function setup(fetch) {
       querySelectorAll: () => [],
       body: { classList: { remove() {} }, appendChild() {} },
     },
+    location: {
+      pathname: "/g/11111111-1111-4111-8111-111111111111",
+      origin: "http://localhost",
+      reload() {},
+      assign() {},
+    },
     sessionStorage: { getItem: () => "", setItem() {}, removeItem() {} },
+    Math: Object.create(Math),
     setInterval() {},
     clearTimeout() {},
     setTimeout() {},
@@ -42,9 +49,9 @@ function setup(fetch) {
       }
     },
   });
-  vm.runInContext(code, context);
+  vm.runInContext(code.split("// Application bootstrap")[0], context);
   vm.runInContext(
-    "roomCode='test-room'; names=['Iván','Gia']; status={completed:2,total:2,unlocked:true}; home()",
+    "roomCode='test-room'; names=['Iván','Gia']; status={title:'Familia',completed:2,total:2,unlocked:true}; home()",
     context,
   );
   return { context, node };
@@ -61,6 +68,7 @@ test("una carga lenta no pisa el formulario abierto después de navegar", async 
       : Promise.resolve(
           response({
             names: ["Iván", "Gia"],
+            title: "Familia",
             completed: 2,
             total: 2,
             unlocked: true,
@@ -106,4 +114,19 @@ test("lectura sin selección ni respuesta y fondo de intro inerte", () => {
   assert.equal(node("#filmnext").focused, true);
   node("#filmskip").onclick();
   assert.equal(node(".app").inert, false);
+});
+test("cada apertura mezcla las dos pistas sin modificar los datos originales", () => {
+  const { context } = setup(() => Promise.resolve(response({})));
+  const values = ["A", "B"];
+  context.Math.random = () => 0;
+  assert.deepEqual(Array.from(context.orderClues(values)), ["B", "A"]);
+  context.Math.random = () => 1;
+  assert.deepEqual(Array.from(context.orderClues(values)), ["A", "B"]);
+  assert.deepEqual(values, ["A", "B"]);
+});
+test('lectura: botón claro para volver y sin instrucciones de jugar en voz alta',()=>{
+ const {context,node}=setup(()=>Promise.resolve(response({})));vm.runInContext("mode='play'; options={'Iván':{options:['A','B']}}; play('Iván')",context);const html=node('#screen').innerHTML;assert(html.includes('Volver a los nombres'));assert(!html.includes('voz alta'));assert(!html.includes('se presenta'));node('#back').onclick();assert(node('#screen').innerHTML.includes('data-i='));
+});
+test('el bloqueo explica que hay que esperar a todos y confirma el desbloqueo',()=>{
+ const {context,node}=setup(()=>Promise.resolve(response({})));vm.runInContext("status={title:'Trabajo',completed:1,total:2,unlocked:false}; home()",context);let html=node('#screen').innerHTML;assert(html.includes('Ver pistas está bloqueado'));assert(html.includes('todos hayan cargado sus dos pistas'));assert(html.includes('disabled aria-describedby'));vm.runInContext("status={title:'Trabajo',completed:2,total:2,unlocked:true}; home()",context);html=node('#screen').innerHTML;assert(html.includes('Ya están todas. Podés ver las pistas.'));
 });

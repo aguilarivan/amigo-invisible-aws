@@ -1,5 +1,9 @@
 # Guía para el próximo agente
 
+## Actualización: varios grupos y diseño de notas
+
+Iván pidió varios grupos (familia y trabajo), cada uno en `/g/UUID`, con datos aislados y orden de pistas aleatorio. Leer `docs/GROUPS.md`, que actualiza las reglas antiguas de grupo único y código familiar. El código ROOM_CODE es ahora privado del organizador; participantes entran por enlace UUID. La familia original conserva sus diez nombres y la grilla 5x2; otros grupos usan su propia lista y contador X/N. Iván cargará personalmente los nombres del trabajo. Iván rechazó el escritorio verde y la marca “Entre pistas”: el nombre es **Amigo invisible**, con estilo claro, simple y compacto. Mantener solo la presentación de notas al ver pistas y la intro cinematográfica. El botón **Volver a los nombres** debe ser muy visible. El bloqueo debe decir explícitamente que Ver pistas se habilita cuando todos carguen. No inventar lectura en voz alta, reuniones simultáneas ni revelaciones presenciales obligatorias.
+
 ## Leer primero
 
 Leer `docs/HANDOFF.md` y `docs/DEPLOY.md` antes de desplegar o modificar el diseño. El dueño de la cuenta AWS es Mauri, hermano de Iván. Este repo no tiene credenciales ni despliegues AWS hechos.

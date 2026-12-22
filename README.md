@@ -8,6 +8,10 @@ Web familiar en español argentino, con introducción animada y una pantalla com
 
 También incluye una alternativa **Cloudflare Workers + D1** en `cloudflare/`, con la misma web. Leer [docs/CLOUDFLARE.md](docs/CLOUDFLARE.md) para probar, conectar la cuenta Free y publicar sin comprar un dominio. La versión AWS de Mauri sigue disponible.
 
+## Varios grupos: familia, trabajo y amigos
+
+Cada grupo tiene enlace `/g/UUID`, nombres y contador independientes. El organizador crea grupos desde `/`; los invitados usan únicamente su enlace. La interfaz nueva usa notas de papel y mezcla las pistas cada vez que se abren. Ver [docs/GROUPS.md](docs/GROUPS.md).
+
 ## Lo que hace
 
 - 10 personas: Iván, Gia, Neri, Lucho, Mauri, Virgi, Cristian, Mili, Silivia y Pastel.
