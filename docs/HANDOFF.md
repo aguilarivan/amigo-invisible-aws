@@ -23,7 +23,7 @@ Mauri pidió **AWS Lambda + DynamoDB, serverless**, alojado en su cuenta AWS. Es
 - Pidió que ningún nombre indique si ya tiene pistas. Solo un contador global.
 - Pidió bloquear todas las lecturas hasta completar 10/10.
 - Aclaró al final que **no se debe saber cuál es verdadera ni cuál es falsa**. Se eliminó toda función de elegir/comprobar/revelar.
-- Corrigió el listado: solo un Neri, e incorporó Cristian y Mili. El último listado tiene “silivia”; el repo respeta “Silivia”.
+- Corrigió el listado: solo un Neri, e incorporó Cristian y Mili. Iván corrigió explícitamente el nombre a **Silvia**.
 - Quiere pantallas compactas; no convertir la app en un sitio con secciones y scroll largo. Con zoom grande o teclado móvil se permite desplazamiento para no recortar controles.
 
 ## Mapa del repositorio

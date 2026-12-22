@@ -19,7 +19,7 @@ Leer `docs/HANDOFF.md` y `docs/DEPLOY.md` antes de desplegar o modificar el dise
 7. Mostrar SOLO el contador global X/10. Nunca colores, marcas, botones desactivados, nombres de autores o una lista de quienes completaron.
 8. **No servir pistas a los clientes hasta que estén las 10.** Debe comprobarlo la API, no solo el frontend.
 9. Una verdad y una mentira, mezcladas. **No revelar cuál es cuál, no botón de comprobar, no selección de verdadera/falsa al jugar.** No almacenar un marcador de respuesta correcta.
-10. Mantener la lista literal en `app/config.mjs`: Iván, Gia, Neri, Lucho, Mauri, Virgi, Cristian, Mili, Silivia, Pastel. “Silivia” refleja el último listado escrito; confirmar antes de corregirlo.
+10. Mantener la lista literal en `app/config.mjs`: Iván, Gia, Neri, Lucho, Mauri, Virgi, Cristian, Mili, Silvia, Pastel. Iván confirmó explícitamente la corrección a Silvia.
 
 ## Alternativa Cloudflare autorizada por Iván
 

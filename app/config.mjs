@@ -8,7 +8,7 @@ export const NAMES = Object.freeze([
   "Virgi",
   "Cristian",
   "Mili",
-  "Silivia",
+  "Silvia",
   "Pastel",
 ]);
 export const MAX_CLUE_LENGTH = 160;

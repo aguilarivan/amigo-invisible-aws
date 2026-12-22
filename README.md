@@ -14,7 +14,7 @@ Cada grupo tiene enlace `/g/UUID`, nombres y contador independientes. El organiz
 
 ## Lo que hace
 
-- 10 personas: Iván, Gia, Neri, Lucho, Mauri, Virgi, Cristian, Mili, Silivia y Pastel.
+- 10 personas: Iván, Gia, Neri, Lucho, Mauri, Virgi, Cristian, Mili, Silvia y Pastel.
 - Nombres en cinco filas de dos, con botones grandes.
 - No pide el nombre de quien escribe ni guarda las parejas del sorteo.
 - Muestra solo el contador general X/10. No marca quién completó.

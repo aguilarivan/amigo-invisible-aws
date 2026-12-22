@@ -5,7 +5,7 @@
 - Confirmar la cuenta con `aws sts get-caller-identity`. No usar credenciales de otra cuenta por asumir el perfil por defecto.
 - Instalar Node.js 24+, AWS CLI y AWS SAM CLI actualizado. `npm ci --prefix app`, `npm test`, `sam validate --lint`, `sam build`.
 - No commitear `.env`, `samconfig.toml`, credenciales ni códigos reales.
-- Confirmar si el nombre es “Silivia” o “Silvia” antes de abrir la partida real. Ahora se respeta “Silivia”, tal como escribió Iván al final.
+- El nombre correcto es **Silvia**, confirmado explícitamente por Iván.
 
 ## Despliegue guiado
 

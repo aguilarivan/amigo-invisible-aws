@@ -5,7 +5,7 @@ Todas las rutas `/api/*` requieren `x-room-code: CODIGO_FAMILIAR`. La página es
 ## GET /api/status
 
 ```json
-{"completed":3,"total":10,"names":["Iván","Gia","Neri","Lucho","Mauri","Virgi","Cristian","Mili","Silivia","Pastel"],"unlocked":false}
+{"completed":3,"total":10,"names":["Iván","Gia","Neri","Lucho","Mauri","Virgi","Cristian","Mili","Silvia","Pastel"],"unlocked":false}
 ```
 
 La lista es siempre la familia completa y en el mismo orden. No hay estados individuales, pistas, autores, fechas ni destinatarios completados.

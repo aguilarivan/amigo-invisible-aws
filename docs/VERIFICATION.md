@@ -35,3 +35,12 @@ El repositorio está preparado para que el siguiente agente ejecute esos pasos e
 - Ensayo remoto sobre GameId `ensayo-cloudflare`: bloqueo a 9/10, duplicados sin incremento y apertura a 10/10, sin soluciones ni autores.
 - Partida real `familia-2026` separada del ensayo. URL: https://amigo-invisible-lab.aguilarivanx.workers.dev
 - Código familiar guardado como secreto de Cloudflare, no en el repositorio. No se activó ningún plan pago ni se compró un dominio.
+
+## Grupos UUID y correcciones de interfaz
+
+- 26 pruebas aprobadas, incluidas separación de familia/trabajo, orden aleatorio y navegación de vuelta a los nombres.
+- Prueba SQLite de datos anteriores a la migración 0002: al asignar public_id se preservan nombres, contador y pistas.
+- Migración 0002 aplicada en D1 remoto y grupo familiar vinculado a un UUID, sin borrar pistas. Los enlaces productivos no se publican en el repo.
+- Nombre corregido a Silvia por pedido explícito; se conserva cualquier pista del destinatario anterior.
+- Interfaz final: Amigo invisible, estilo claro sencillo, notas solo al leer pistas, botón visible para volver y bloqueo explicado. Sin indicaciones de jugar en voz alta ni simultáneamente.
+- El código de acceso anterior se conserva para el organizador. No se aplicó la rotación que requiere confirmación explícita; participantes usan enlaces UUID.

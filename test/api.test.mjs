@@ -114,7 +114,7 @@ test("validación de nombres, contenido, tamaño y datos de autor no solicitados
   ]) {
     assert.equal((await request("POST", "/api/clues", body)).statusCode, 400);
   }
-  assert.equal((await submit("Silivia")).statusCode, 202);
+  assert.equal((await submit("Silvia")).statusCode, 202);
 });
 test("no filtra datos al fallar el almacenamiento y no permite cachear la API", async () => {
   const api = createApi({

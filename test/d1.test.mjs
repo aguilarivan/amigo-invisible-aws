@@ -132,3 +132,19 @@ test("D1 grupos SQL real: directorio, UUID independiente y pistas preservadas al
     close();
   }
 });
+
+test('migración real: conserva datos previos a 0002 al asignar un enlace UUID',async()=>{
+ const sql=new DatabaseSync(':memory:');
+ try{
+ sql.exec(readFileSync(new URL('../cloudflare/migrations/0001_game.sql',import.meta.url),'utf8'));
+ sql.prepare('INSERT INTO games(game_id,roster) VALUES(?,?)').run('familia-2026',JSON.stringify(NAMES));
+ sql.prepare('INSERT INTO clues(game_id,recipient,options) VALUES(?,?,?)').run('familia-2026','Iván',JSON.stringify(['Pista anterior A','Pista anterior B']));
+ sql.exec(readFileSync(new URL('../cloudflare/migrations/0002_groups.sql',import.meta.url),'utf8'));
+ const id='33333333-3333-4333-8333-333333333333';
+ sql.prepare('UPDATE games SET public_id=?,title=? WHERE game_id=?').run(id,'Familia','familia-2026');
+ const bind=(text,values=[])=>({first:async()=>sql.prepare(text).get(...values)??null,all:async()=>({results:sql.prepare(text).all(...values)}),bind(...args){return bind(text,args)},run:async()=>sql.prepare(text).run(...values)});
+ const db={withSession(){return this},prepare:text=>bind(text)};
+ const groups=new D1Groups(db),group=await groups.get(id),store=await groups.store(group);
+ assert.equal(group.gameId,'familia-2026');assert.deepEqual(group.names,[...NAMES]);assert.equal((await store.status()).completed,1);assert.deepEqual((await store.all())['Iván'].options,['Pista anterior A','Pista anterior B']);
+ }finally{sql.close()}
+});

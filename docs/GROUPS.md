@@ -11,7 +11,7 @@
 
 ## Código de organizador
 
-Antes, `ROOM_CODE` era compartido por la familia. Con varios grupos es una clave **solo del organizador**: se debe cambiar al migrar y no compartirla con participantes. Compartir los enlaces UUID de cada grupo por separado. El código no está en el repo. El panel usa sessionStorage; no se guarda identidad de autor.
+Antes, `ROOM_CODE` era compartido por la familia. Con varios grupos es una clave **solo del organizador**: si ya se compartió con participantes, conviene cambiarlo con autorización explícita de Iván. Mientras tanto se conserva el código actual y no debe compartirse con participantes nuevos. Compartir los enlaces UUID de cada grupo por separado. El código no está en el repo. El panel usa sessionStorage; no se guarda identidad de autor.
 
 No hay directorio público ni índice de grupos. Los UUID productivos no deben agregarse al README, analytics ni ejemplos públicos. Se mantiene Referrer-Policy: no-referrer y observabilidad desactivada. Los administradores de la infraestructura siguen pudiendo acceder a los datos.
 
